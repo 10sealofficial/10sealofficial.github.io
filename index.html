@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>10Seal · 10초 증거 봉인 — 찍고, 봉인하고, 증명한다</title>
+<meta name="description" content="10Seal은 배달·중고거래·주차·전월세·시공 분쟁 현장의 사진을 10초 만에 봉인하는 디지털 증거 보존 도구입니다. 원본 사진은 내 폰에만, 서버에는 해시(지문)만 보냅니다.">
+<meta property="og:title" content="10Seal · 10초 증거 봉인">
+<meta property="og:description" content="찍고, 봉인하고, 증명한다 — 10초 만에. 원본은 내 폰에만, 서버에는 해시(지문)만.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#0C1D3A;
+    --navy-2:#122B52;
+    --ink:#14233C;
+    --muted:#5B6C86;
+    --sky:#4A8BF5;
+    --sky-deep:#2C6CE0;
+    --sky-soft:#EAF2FE;
+    --cloud:#F5F8FC;
+    --line:#E0E9F4;
+    --white:#FFFFFF;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--white);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit}
+  h1,h2,h3,h4,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .wrap{width:min(100% - 48px,1120px);margin-inline:auto}
+  section[id]{scroll-margin-top:84px}
+  html[data-lang="ko"] .only-en{display:none!important}
+  html[data-lang="en"] .only-ko{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .ic{width:1em;height:1em;flex:none}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.86);
+    -webkit-backdrop-filter:saturate(1.6) blur(16px);
+    backdrop-filter:saturate(1.6) blur(16px);
+    border-bottom:1px solid rgba(224,233,244,.9);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 10px rgba(44,108,224,.22)}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{text-decoration:none;font-size:15px;font-weight:600;color:#3B4D69;letter-spacing:-.01em;transition:color .15s}
+  .nav-links a:hover{color:var(--sky-deep)}
+  .lang{display:inline-flex;align-items:center;gap:2px;background:var(--cloud);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#6A7A92;line-height:1.3;transition:background .15s,color .15s}
+  .lang button.is-active{background:var(--navy);color:#fff}
+  .lang-sep{color:#C3CFDF;font-size:11px;line-height:1;user-select:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:60px 0 92px;background:linear-gradient(180deg,#F1F7FF 0%,#FAFCFF 55%,#FFFFFF 100%)}
+  .hero::before{content:"";position:absolute;right:-180px;top:-160px;width:680px;height:680px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,139,245,.20),rgba(74,139,245,0));pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-220px;bottom:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,139,245,.10),rgba(74,139,245,0));pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 12px;border-radius:999px;background:#fff;border:1px solid #D5E5FC;color:var(--sky-deep);font-size:13px;font-weight:700;letter-spacing:-.005em;box-shadow:0 6px 18px rgba(44,108,224,.09)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(74,139,245,.18)}
+  .hero-title{margin-top:22px;font-size:clamp(31px,4.05vw,56px);line-height:1.17;font-weight:800;letter-spacing:-.038em;color:var(--navy)}
+  .hero-title em{font-style:normal;color:var(--sky-deep)}
+  .lead{margin-top:22px;max-width:500px;font-size:17px;line-height:1.72;color:var(--muted);font-weight:500;letter-spacing:-.015em}
+  .cta{margin-top:30px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-appstore{display:inline-flex;align-items:center;gap:10px;padding:13px 22px 13px 18px;border-radius:15px;background:var(--navy);color:#fff;text-decoration:none;font-size:15.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 12px 26px -8px rgba(12,29,58,.45);transition:transform .15s,background .15s}
+  .btn-appstore:hover{background:#15305A;transform:translateY(-1px)}
+  .btn-appstore .ic{width:21px;height:21px;margin-top:-2px}
+  .btn-yt{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:700;letter-spacing:-.01em;box-shadow:0 4px 12px rgba(12,29,58,.05);transition:border-color .15s,transform .15s}
+  .btn-yt:hover{border-color:#BBD3F7;transform:translateY(-1px)}
+  .btn-yt .ic{width:23px;height:23px}
+  .btn-yt small{font-weight:600;color:#7A8AA3;font-size:12.5px;margin-left:3px}
+  .trust-row{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px}
+  .trust-row li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#3E506C}
+  .trust-row .ic{width:17px;height:17px;color:var(--sky-deep)}
+
+  .hero-visual{display:flex;justify-content:center}
+  .hero-phones{position:relative;width:100%;max-width:536px;height:652px}
+  .phone{position:absolute;background:#0A162B;border-radius:38px;padding:7px;box-shadow:0 42px 70px -32px rgba(11,30,66,.5),0 10px 24px -10px rgba(11,30,66,.28)}
+  .phone img{width:100%;height:auto;border-radius:32px}
+  .phone--main{left:50%;top:0;width:290px;margin-left:-145px;z-index:3}
+  .phone--left{left:0;top:80px;width:232px;z-index:1;transform:rotate(-6deg);transform-origin:85% 90%}
+  .phone--right{right:0;top:60px;width:232px;z-index:2;transform:rotate(6deg);transform-origin:15% 90%}
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:104px 0 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 50px}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--sky-deep)}
+  .sec-head h2{margin-top:12px;font-size:clamp(26px,3.1vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.035em;color:var(--navy)}
+  .sec-head p{margin-top:15px;font-size:16.5px;line-height:1.7;color:var(--muted);letter-spacing:-.015em}
+
+  /* ---------- STEPS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--cloud);border:1px solid #E8F0FA;border-radius:24px;padding:30px 28px 32px}
+  .step-icon{width:54px;height:54px;border-radius:16px;background:#fff;border:1px solid #E2EDFC;display:flex;align-items:center;justify-content:center;color:var(--sky-deep);box-shadow:0 8px 18px rgba(44,108,224,.10)}
+  .step-icon .ic{width:27px;height:27px}
+  .step-label{margin-top:24px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--sky-deep)}
+  .step h3{margin-top:5px;font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+  .step p{margin-top:10px;font-size:15px;line-height:1.68;color:var(--muted);letter-spacing:-.015em}
+  .legal-note{margin-top:26px;padding:15px 22px;border-radius:15px;background:#F7FAFE;border:1px solid #E2EDFB;font-size:13.5px;line-height:1.62;color:#53667F;text-align:center;letter-spacing:-.01em}
+
+  /* ---------- USE CASES ---------- */
+  .usecases{margin-top:104px;padding:96px 0 100px;background:linear-gradient(180deg,#F4F8FD 0%,#F8FBFF 100%)}
+  .usecases .sec-head{margin-bottom:46px}
+  .case-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .case{background:#fff;border:1px solid #E3ECF7;border-radius:22px;padding:26px 20px 26px;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .case:hover{border-color:#BCD5F8;transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(20,46,92,.25)}
+  .case-icon{width:46px;height:46px;border-radius:14px;background:var(--sky-soft);display:flex;align-items:center;justify-content:center;color:var(--sky-deep)}
+  .case-icon .ic{width:24px;height:24px}
+  .case h3{margin-top:18px;font-size:17px;font-weight:800;letter-spacing:-.025em;color:var(--navy);line-height:1.35}
+  .case p{margin-top:8px;font-size:13.8px;line-height:1.62;color:var(--muted);letter-spacing:-.015em}
+
+  /* ---------- VERIFY / PRIVACY ---------- */
+  .verify{padding:104px 0 0}
+  .verify-panel{position:relative;overflow:hidden;border-radius:34px;padding:66px 58px 60px;color:#fff;background:linear-gradient(155deg,#0B1B36 0%,#0F2549 55%,#153561 100%)}
+  .verify-panel::before{content:"";position:absolute;right:-140px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,139,245,.34),rgba(74,139,245,0));pointer-events:none}
+  .verify-panel::after{content:"";position:absolute;left:-120px;bottom:-200px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,139,245,.16),rgba(74,139,245,0));pointer-events:none}
+  .verify-inner{position:relative;z-index:1}
+  .verify-head{text-align:center;max-width:720px;margin:0 auto}
+  .verify .eyebrow{color:#82B4FF}
+  .verify-title{margin-top:14px;font-size:clamp(25px,3vw,38px);line-height:1.28;font-weight:800;letter-spacing:-.035em;color:#fff}
+  .verify-sub{margin-top:16px;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.72);letter-spacing:-.015em}
+  .flow{margin-top:46px;display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;gap:10px}
+  .node{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:22px 22px 24px}
+  .node-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#8DB9FF}
+  .node-label .ic{width:16px;height:16px}
+  .node h3{margin-top:12px;font-size:17.5px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.4}
+  .node p{margin-top:7px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.68);letter-spacing:-.01em}
+  .flow-arrow{display:flex;align-items:center;justify-content:center;color:#6EA6F8}
+  .flow-arrow .ic{width:24px;height:24px}
+  .principles{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12)}
+  .principle{display:flex;gap:13px;align-items:flex-start}
+  .principle .ck{width:26px;height:26px;border-radius:50%;background:rgba(74,139,245,.22);color:#9CC4FF;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .principle .ck .ic{width:15px;height:15px}
+  .principle strong{display:block;font-size:15.5px;font-weight:700;color:#fff;letter-spacing:-.015em}
+  .principle span{display:block;margin-top:3px;font-size:13.8px;line-height:1.6;color:rgba(255,255,255,.68);letter-spacing:-.015em}
+
+  /* ---------- FAQ + ROADMAP ---------- */
+  .faq{padding:104px 0 0}
+  .faq-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:56px;align-items:start}
+  .faq-head h2{margin-top:12px;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.035em;color:var(--navy);line-height:1.25}
+  .faq-list{margin-top:22px}
+  .faq-item{padding:22px 0 23px;border-top:1px solid var(--line)}
+  .faq-item:last-child{border-bottom:1px solid var(--line)}
+  .faq-item h3{font-size:17px;font-weight:800;letter-spacing:-.025em;color:var(--navy);line-height:1.45}
+  .faq-item p{margin-top:8px;font-size:15px;line-height:1.72;color:var(--muted);letter-spacing:-.015em}
+  .roadmap{background:var(--cloud);border:1px solid #E7EFF9;border-radius:24px;padding:30px 28px 30px}
+  .roadmap h3{margin-top:10px;font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+  .road-item{margin-top:20px;padding-top:20px;border-top:1px solid #E1EAF6}
+  .road-item:first-of-type{margin-top:22px;padding-top:0;border-top:0}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #D5E4FA;color:var(--sky-deep);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .road-item h4{margin-top:9px;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.4}
+  .road-item p{margin-top:6px;font-size:13.8px;line-height:1.62;color:var(--muted);letter-spacing:-.015em}
+
+  /* ---------- FOOTER ---------- */
+  .footer{margin-top:104px;background:var(--navy);color:rgba(255,255,255,.72);padding:58px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.15fr 1fr;gap:36px}
+  .foot-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .foot-logo img{width:36px;height:36px;border-radius:10px}
+  .foot-brand p{margin-top:13px;font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.58);max-width:270px;letter-spacing:-.01em}
+  .foot-col h4{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.45);text-transform:uppercase}
+  .foot-col a{display:block;margin-top:12px;text-decoration:none;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.82);letter-spacing:-.01em;transition:color .15s}
+  .foot-col a:hover{color:#fff}
+  .foot-col a .handle{color:rgba(255,255,255,.45);font-size:12.5px;margin-left:4px}
+  .foot-col a.mail{overflow-wrap:anywhere;font-weight:600}
+  .foot-bottom{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.42)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1000px){
+    .hero{padding:44px 0 66px}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-copy{text-align:center}
+    .lead{margin-left:auto;margin-right:auto}
+    .cta{justify-content:center}
+    .trust-row{justify-content:center}
+    .hero-phones{max-width:420px;height:578px}
+    .phone--main{width:250px;margin-left:-125px}
+    .phone--left{width:165px;top:62px}
+    .phone--right{width:165px;top:50px}
+    .steps{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+    .case-grid{grid-template-columns:repeat(3,1fr)}
+    .faq-grid{grid-template-columns:1fr;gap:40px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px 24px}
+    .foot-brand{grid-column:1 / -1}
+    .flow{grid-template-columns:1fr;gap:8px}
+    .flow-arrow{transform:rotate(90deg);height:30px}
+    .principles{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .nav-links{display:none}
+  }
+  @media (max-width:700px){
+    .section{padding-top:76px}
+    .usecases{margin-top:76px;padding:72px 0 76px}
+    .verify{padding-top:76px}
+    .faq{padding-top:76px}
+    .verify-panel{padding:42px 22px 36px;border-radius:26px}
+    .case-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .case{padding:20px 16px 22px}
+    .case h3{font-size:16px}
+    .case p{font-size:13px}
+    .footer{margin-top:76px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 40px)}
+    .nav-in{height:60px}
+    .brand{font-size:18px}
+    .brand img{width:30px;height:30px;border-radius:8px}
+    .badge{font-size:12px;padding:6px 13px 6px 10px}
+    .hero-title{margin-top:18px;font-size:clamp(29px,8.5vw,40px);letter-spacing:-.035em}
+    .lead{font-size:15.5px;margin-top:18px}
+    .cta{margin-top:26px;gap:10px}
+    .btn-appstore{padding:12px 18px 12px 15px;font-size:14.5px}
+    .btn-yt{padding:11px 15px;font-size:14px}
+    .btn-yt small{display:none}
+    .trust-row{gap:8px 16px;margin-top:24px}
+    .trust-row li{font-size:12.5px}
+    .hero-phones{max-width:252px;height:562px}
+    .phone{border-radius:32px;padding:6px}
+    .phone img{border-radius:27px}
+    .phone--main{width:252px;margin-left:-126px;top:0}
+    .phone--left,.phone--right{display:none}
+    .sec-head{margin-bottom:34px}
+    .sec-head p{font-size:15px}
+    .step{padding:24px 22px 26px}
+    .step-label{margin-top:20px}
+    .legal-note{padding:14px 16px;font-size:12.8px;text-align:left}
+    .case-grid{grid-template-columns:1fr}
+    .case{display:flex;align-items:flex-start;gap:14px;padding:18px 18px}
+    .case-icon{flex:none;width:42px;height:42px}
+    .case h3{margin-top:0;font-size:16.5px}
+    .case p{margin-top:4px;font-size:13.5px}
+    .verify-panel{padding:36px 18px 32px}
+    .verify-sub{font-size:15px}
+    .node{padding:18px 18px 20px}
+    .principles{padding-top:24px;margin-top:24px}
+    .roadmap{padding:26px 20px}
+    .faq-item h3{font-size:16px}
+    .faq-item p{font-size:14.2px}
+    .footer{margin-top:76px;padding:44px 0 26px}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .foot-brand{grid-column:auto}
+    .foot-brand p{max-width:none}
+    .foot-bottom{margin-top:34px;display:block}
+    .foot-bottom span{display:block}
+    .foot-bottom span + span{margin-top:6px}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.4 4.4L19 7.6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h2.7l1.4-2h6.8l1.4 2h2.7a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4 8 20M16 4l-1.5 16M4.5 9h16M3.5 15h16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M10 12.5h5M10 16h5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.2 12 3.5 3 8.2v7.6l9 4.7 9-4.7z"/><path d="m3 8.2 9 4.7 9-4.7"/><path d="M12 12.9v7.6"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h14"/><path d="m12.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.5h2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="1.8" y="4.8" width="20.4" height="14.4" rx="4.4" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="10Seal">
+      <img src="assets/icon.png" width="34" height="34" alt="">
+      <span>10Seal</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features" data-ko="기능" data-en="Features">기능</a>
+      <a href="#verify" data-ko="검증 원리" data-en="Verification">검증 원리</a>
+      <a href="#faq" data-ko="FAQ" data-en="FAQ">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ko" class="is-active" aria-pressed="true">KO</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i class="dot" aria-hidden="true"></i><span data-ko="TSA 시각 인증 · SHA-256 봉인" data-en="TSA timestamp · SHA-256 seal">TSA 시각 인증 · SHA-256 봉인</span></span>
+        <h1 class="hero-title">
+          <span class="only-ko">찍고, 봉인하고,<br>증명한다 — <em>10초 만에</em></span>
+          <span class="only-en">Snap. Seal. Prove —<br><em>in 10 Seconds</em></span>
+        </h1>
+        <p class="lead" data-ko="배달·중고거래·주차·전월세·시공 현장의 분쟁에 대비하세요. 10Seal은 현장 사진을 그 자리에서 봉인하는 디지털 증거 보존 도구입니다. 원본은 내&nbsp;폰에만, 서버에는 해시(지문)만 보냅니다." data-en="Be ready for disputes over deliveries, secondhand trades, parking, rentals and on-site work. 10Seal is a digital evidence preservation tool that seals a photo on the spot — originals stay on your phone, and only a hash (fingerprint) goes to the server.">배달·중고거래·주차·전월세·시공 현장의 분쟁에 대비하세요. 10Seal은 현장 사진을 그 자리에서 봉인하는 디지털 증거 보존 도구입니다. 원본은 내&nbsp;폰에만, 서버에는 해시(지문)만 보냅니다.</p>
+
+        <div class="cta">
+          <a class="btn-appstore" id="appstoreLink" href="https://apps.apple.com/kr/app/id6850967955" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-apple"/></svg>
+            <span data-ko="App Store에서 무료 다운로드" data-en="Download on the App Store">App Store에서 무료 다운로드</span>
+          </a>
+          <a class="btn-yt" id="ytLink" href="https://www.youtube.com/@10seal_korea" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>
+            <span><span data-ko="YouTube에서 보기" data-en="Watch on YouTube">YouTube에서 보기</span><small id="ytHandle" data-ko="@10seal_korea" data-en="@10seal_official">@10seal_korea</small></span>
+          </a>
+        </div>
+
+        <ul class="trust-row">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-ko="원본은 기기에만" data-en="Originals stay on device">원본은 기기에만</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-ko="TSA 시각 인증" data-en="TSA timestamp">TSA 시각 인증</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-ko="계정 가입 없음" data-en="No account needed">계정 가입 없음</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-phones">
+          <div class="phone phone--left">
+            <img class="only-ko" src="assets/shot-ko-2.jpg" alt="10Seal 사건 보관함 화면" width="800" height="1739">
+            <img class="only-en" src="assets/shot-en-2.jpg" alt="10Seal Case Vault screen" width="800" height="1739">
+          </div>
+          <div class="phone phone--right">
+            <img class="only-ko" src="assets/shot-ko-3.jpg" alt="10Seal 위변조 검증 화면" width="800" height="1739">
+            <img class="only-en" src="assets/shot-en-3.jpg" alt="10Seal Tamper Check screen" width="800" height="1739">
+          </div>
+          <div class="phone phone--main">
+            <img class="only-ko" src="assets/shot-ko-1.jpg" alt="10Seal 증거 봉인 화면" width="800" height="1739">
+            <img class="only-en" src="assets/shot-en-1.jpg" alt="10Seal sealing screen" width="800" height="1739">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / 3 STEPS -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2 data-ko="찍고, 봉인하면 끝. 10초면 충분합니다" data-en="Shoot, seal — done in 10 seconds">찍고, 봉인하면 끝. 10초면 충분합니다</h2>
+        <p data-ko="10Seal은 현장의 사진을 그 자리에서 디지털 증거로 보존하는 도구입니다. 복잡한 절차 없이 세 단계로 끝납니다." data-en="10Seal is a digital evidence preservation tool that seals a photo on the spot. Three simple steps, about ten seconds.">10Seal은 현장의 사진을 그 자리에서 디지털 증거로 보존하는 도구입니다. 복잡한 절차 없이 세 단계로 끝납니다.</p>
+      </header>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></div>
+          <div class="step-label">STEP 01</div>
+          <h3 data-ko="촬영" data-en="Shoot">촬영</h3>
+          <p data-ko="앱 카메라로 현장을 찍습니다. 원본은 사진첩에도 자동으로 저장됩니다." data-en="Take the photo with the in-app camera. The original is also saved to your photo library automatically.">앱 카메라로 현장을 찍습니다. 원본은 사진첩에도 자동으로 저장됩니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg></div>
+          <div class="step-label">STEP 02</div>
+          <h3 data-ko="봉인" data-en="Seal">봉인</h3>
+          <p data-ko="SHA-256 해시(지문)와 위치를 기록하고, 공인 TSA 시각 인증 토큰을 받아 봉인합니다." data-en="The SHA-256 hash (fingerprint) and location are recorded, then sealed with a public TSA timestamp token.">SHA-256 해시(지문)와 위치를 기록하고, 공인 TSA 시각 인증 토큰을 받아 봉인합니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-icon"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <div class="step-label">STEP 03</div>
+          <h3 data-ko="확인서" data-en="Document">확인서</h3>
+          <p data-ko="사건별로 확인서와 합의 요청 초안을 만듭니다. PDF·텍스트로 공유하거나 사건 폴더를 ZIP으로 내보낼 수 있습니다." data-en="Creates a statement of facts and a settlement request draft for each case. Share as PDF or text, or export the case folder as ZIP.">사건별로 확인서와 합의 요청 초안을 만듭니다. PDF·텍스트로 공유하거나 사건 폴더를 ZIP으로 내보낼 수 있습니다.</p>
+        </article>
+      </div>
+
+      <p class="legal-note" data-ko="10Seal은 디지털 증거 보존 도구입니다. 확인서·합의 요청 초안은 참고용이며 법률 자문이 아닙니다. 10Seal은 촬영 시각·내용의 사실 여부나 법적 효력을 보증하지 않습니다." data-en="10Seal is a digital evidence preservation tool. Statements and settlement request drafts are for reference only and are not legal advice. 10Seal does not guarantee the facts, capture time or legal effect.">10Seal은 디지털 증거 보존 도구입니다. 확인서·합의 요청 초안은 참고용이며 법률 자문이 아닙니다. 10Seal은 촬영 시각·내용의 사실 여부나 법적 효력을 보증하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="usecases" id="usecases">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow">USE CASES</span>
+        <h2 data-ko="이런 순간에 씁니다" data-en="When to use 10Seal">이런 순간에 씁니다</h2>
+        <p data-ko="말로만 주장하기 어려운 현장, 찍어서 봉인해 두세요." data-en="For moments that are hard to prove with words — shoot it and seal it.">말로만 주장하기 어려운 현장, 찍어서 봉인해 두세요.</p>
+      </header>
+
+      <div class="case-grid">
+        <article class="case">
+          <div class="case-icon"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div>
+          <div>
+            <h3 data-ko="개인거래•택배" data-en="Secondhand &amp; Delivery">개인거래•택배</h3>
+            <p data-ko="중고거래 약속 불이행, 택배 파손&#8288;·&#8288;오배송, 상품 상태" data-en="Missed meetups and broken deals, damaged or misdelivered parcels, item condition">중고거래 약속 불이행, 택배 파손&#8288;·&#8288;오배송, 상품 상태</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-icon"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></div>
+          <div>
+            <h3 data-ko="교통•주차 사고" data-en="Traffic &amp; Parking">교통•주차 사고</h3>
+            <p data-ko="주차장 문콕, 접촉사고 현장, 차량 파손 상태" data-en="Door dings in parking lots, collision scenes, vehicle damage">주차장 문콕, 접촉사고 현장, 차량 파손 상태</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></div>
+          <div>
+            <h3 data-ko="전월세•렌트카" data-en="Lease &amp; Rentals">전월세•렌트카</h3>
+            <p data-ko="입주·퇴거 시설 상태, 렌트카 반납 전 점검" data-en="Condition at move-in and move-out, checks before returning a rental car">입주·퇴거 시설 상태, 렌트카 반납 전 점검</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-icon"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div>
+          <div>
+            <h3 data-ko="시공•A/S" data-en="Construction &amp; A/S">시공•A/S</h3>
+            <p data-ko="공사 전·후 비교, 하자 발생 현장, A/S 방문 기록" data-en="Before-and-after states, defects, service visit records">공사 전·후 비교, 하자 발생 현장, A/S 방문 기록</p>
+          </div>
+        </article>
+        <article class="case">
+          <div class="case-icon"><svg class="ic" aria-hidden="true"><use href="#i-dots"/></svg></div>
+          <div>
+            <h3 data-ko="기타" data-en="Other">기타</h3>
+            <p data-ko="층간소음 등 생활 분쟁이 될 만한 현장" data-en="Neighbour noise and any other scene that could become a dispute">층간소음 등 생활 분쟁이 될 만한 현장</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFY / PRIVACY -->
+  <section class="verify" id="verify">
+    <div class="wrap">
+      <div class="verify-panel">
+        <div class="verify-inner">
+          <header class="verify-head">
+            <span class="eyebrow">PRIVACY &amp; VERIFICATION</span>
+            <h2 class="verify-title">
+              <span class="only-ko">원본 사진은 내 폰에만,<br>서버에는 해시(지문)만 보냅니다</span>
+              <span class="only-en">Originals stay on your phone.<br>The server gets only a hash.</span>
+            </h2>
+            <p class="verify-sub" data-ko="사진이 유출될 걱정 없이 쓰세요. 10Seal은 원본 사진을 업로드하지 않습니다." data-en="Use it without worrying about leaks. 10Seal never uploads your original photos.">사진이 유출될 걱정 없이 쓰세요. 10Seal은 원본 사진을 업로드하지 않습니다.</p>
+          </header>
+
+          <div class="flow">
+            <div class="node">
+              <div class="node-label"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-ko="내 폰 안" data-en="ON YOUR PHONE">내 폰 안</span></div>
+              <h3 data-ko="원본 사진 · 위치 · 메모" data-en="Original photo · location · memo">원본 사진 · 위치 · 메모</h3>
+              <p data-ko="기기에만 저장되고 업로드되지 않습니다." data-en="Stored on your device only — never uploaded.">기기에만 저장되고 업로드되지 않습니다.</p>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
+            <div class="node">
+              <div class="node-label"><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg><span data-ko="TSA 중계 서버" data-en="TSA RELAY SERVER">TSA 중계 서버</span></div>
+              <h3 data-ko="SHA-256 해시 64자리" data-en="64-character SHA-256 hash">SHA-256 해시 64자리</h3>
+              <p data-ko="전송되는 것은 해시(지문)뿐. 사진·위치·메모는 보내지 않습니다." data-en="Only the hash (fingerprint) is sent — no photos, location or memos.">전송되는 것은 해시(지문)뿐. 사진·위치·메모는 보내지 않습니다.</p>
+            </div>
+            <div class="flow-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
+            <div class="node">
+              <div class="node-label"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-ko="공인 TSA" data-en="PUBLIC TSA">공인 TSA</span></div>
+              <h3 data-ko="시각 토큰(.tsr) 발급" data-en="Timestamp token (.tsr)">시각 토큰(.tsr) 발급</h3>
+              <p data-ko="공인 시각 인증 기관이 봉인 시각을 서명합니다." data-en="A trusted timestamp authority signs the sealing time.">공인 시각 인증 기관이 봉인 시각을 서명합니다.</p>
+            </div>
+          </div>
+
+          <div class="principles">
+            <div class="principle">
+              <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <strong data-ko="원본은 기기에만" data-en="Originals stay on device">원본은 기기에만</strong>
+                <span data-ko="사진·영상·위치·메모는 업로드되지 않습니다." data-en="Photos, videos, location and memos are never uploaded.">사진·영상·위치·메모는 업로드되지 않습니다.</span>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <strong data-ko="해시만 전송" data-en="Only a hash is sent">해시만 전송</strong>
+                <span data-ko="봉인할 때 나가는 건 SHA-256 해시(지문) 64자리뿐입니다." data-en="A 64-character SHA-256 fingerprint is all that leaves your phone.">봉인할 때 나가는 건 SHA-256 해시(지문) 64자리뿐입니다.</span>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <strong data-ko="계정·추적 없음" data-en="No account, no tracking">계정·추적 없음</strong>
+                <span data-ko="가입 없이 바로 사용. 광고·분석·추적이 없습니다." data-en="Use it without signing up. No ads, analytics or tracking.">가입 없이 바로 사용. 광고·분석·추적이 없습니다.</span>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div>
+                <strong data-ko="언제든 삭제" data-en="Delete anytime">언제든 삭제</strong>
+                <span data-ko="기록과 원본은 앱에서 바로 지울 수 있습니다." data-en="Remove records and originals from the app whenever you like.">기록과 원본은 앱에서 바로 지울 수 있습니다.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + ROADMAP -->
+  <section class="faq" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-col">
+        <header class="faq-head">
+          <span class="eyebrow">FAQ</span>
+          <h2 data-ko="자주 묻는 질문" data-en="Frequently asked questions">자주 묻는 질문</h2>
+        </header>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 data-ko="Q. 10Seal은 무료인가요?" data-en="Q. Is 10Seal free?">Q. 10Seal은 무료인가요?</h3>
+            <p data-ko="네, 1.0 버전은 무료로 제공됩니다. App Store에서 내려받아 바로 사용할 수 있고, 계정 가입도 필요 없습니다." data-en="Yes. Version 1.0 is free on the App Store, and no account or sign-up is needed.">네, 1.0 버전은 무료로 제공됩니다. App Store에서 내려받아 바로 사용할 수 있고, 계정 가입도 필요 없습니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-ko="Q. 사진이 서버로 올라가나요?" data-en="Q. Are my photos uploaded to a server?">Q. 사진이 서버로 올라가나요?</h3>
+            <p data-ko="아니요. 원본 사진·영상·위치·메모는 기기 안에만 저장됩니다. 봉인할 때 서버로 보내는 것은 SHA-256 해시(지문) 64자리뿐이고, 사진·위치·메모는 전송되지 않습니다." data-en="No. Original photos, videos, location and memos stay on your device. When you seal, only a 64-character SHA-256 hash (fingerprint) is sent — never the photo, location or memo.">아니요. 원본 사진·영상·위치·메모는 기기 안에만 저장됩니다. 봉인할 때 서버로 보내는 것은 SHA-256 해시(지문) 64자리뿐이고, 사진·위치·메모는 전송되지 않습니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-ko="Q. 봉인한 기록은 법적 효력이 있나요?" data-en="Q. Is a sealed record legally effective?">Q. 봉인한 기록은 법적 효력이 있나요?</h3>
+            <p data-ko="10Seal은 디지털 증거 보존 도구입니다. 공인 TSA 시각 토큰과 해시로 봉인 시각과 봉인 이후 파일 변경 여부를 확인하는 데 도움을 줍니다. 함께 만드는 확인서·합의 요청 초안은 참고용 초안이며 법률 자문이 아닙니다." data-en="10Seal is a digital evidence preservation tool. A public TSA timestamp token and the hash help show when a file was sealed and whether it changed afterwards. The statement of facts and settlement request drafts are for reference only and are not legal advice.">10Seal은 디지털 증거 보존 도구입니다. 공인 TSA 시각 토큰과 해시로 봉인 시각과 봉인 이후 파일 변경 여부를 확인하는 데 도움을 줍니다. 함께 만드는 확인서·합의 요청 초안은 참고용 초안이며 법률 자문이 아닙니다.</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-ko="Q. 안드로이드에서도 쓸 수 있나요?" data-en="Q. Is it available on Android?">Q. 안드로이드에서도 쓸 수 있나요?</h3>
+            <p data-ko="지금은 iPhone(iOS)에서 사용할 수 있습니다. Android(Google Play) 버전은 준비 중입니다." data-en="Not yet — 10Seal is available on iPhone (iOS) for now. An Android (Google Play) version is in preparation.">지금은 iPhone(iOS)에서 사용할 수 있습니다. Android(Google Play) 버전은 준비 중입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="roadmap">
+        <span class="eyebrow">ROADMAP</span>
+        <h3 data-ko="다음 업데이트" data-en="What's next">다음 업데이트</h3>
+        <div class="road-item">
+          <span class="tag" data-ko="1.1 예정" data-en="v1.1 · Planned">1.1 예정</span>
+          <h4 data-ko="웹 검증 링크 + QR" data-en="Web verification link + QR">웹 검증 링크 + QR</h4>
+          <p data-ko="봉인 기록을 제3자가 웹에서 확인할 수 있는 검증 링크와 QR 코드를 추가할 예정입니다." data-en="A verification link and QR code so anyone can check a sealed record on the web.">봉인 기록을 제3자가 웹에서 확인할 수 있는 검증 링크와 QR 코드를 추가할 예정입니다.</p>
+        </div>
+        <div class="road-item">
+          <span class="tag" data-ko="준비 중" data-en="In progress">준비 중</span>
+          <h4>Android · Google Play</h4>
+          <p data-ko="안드로이드 버전을 준비하고 있습니다." data-en="An Android version is in preparation.">안드로이드 버전을 준비하고 있습니다.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo"><img src="assets/icon.png" width="36" height="36" alt=""><span>10Seal</span></div>
+        <p data-ko="10초 증거 봉인 · 디지털 증거 보존 도구" data-en="10-Second Evidence Seal · Digital evidence preservation tool">10초 증거 봉인 · 디지털 증거 보존 도구</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-ko="문서" data-en="Documents">문서</h4>
+        <a href="https://10sealofficial.github.io/10seal-legal/privacy.html" target="_blank" rel="noopener" data-ko="개인정보 처리방침" data-en="Privacy Policy">개인정보 처리방침</a>
+        <a href="https://10sealofficial.github.io/10seal-legal/terms.html" target="_blank" rel="noopener" data-ko="이용약관" data-en="Terms of Use">이용약관</a>
+        <a href="mailto:10seal.official@gmail.com" data-ko="지원 · 문의" data-en="Support &amp; Contact">지원 · 문의</a>
+      </div>
+      <div class="foot-col">
+        <h4>YouTube</h4>
+        <a href="https://www.youtube.com/@10seal_korea" target="_blank" rel="noopener">10Seal Korea<span class="handle">@10seal_korea</span></a>
+        <a href="https://www.youtube.com/@10seal_official" target="_blank" rel="noopener">10Seal Official<span class="handle">@10seal_official</span></a>
+      </div>
+      <div class="foot-col">
+        <h4 data-ko="문의" data-en="Contact">문의</h4>
+        <a class="mail" href="mailto:10seal.official@gmail.com">10seal.official@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 10Seal. All rights reserved.</span>
+      <span data-ko="10Seal은 디지털 증거 보존 도구입니다. 확인서·합의 요청 초안은 참고용이며 법률 자문이 아닙니다." data-en="10Seal is a digital evidence preservation tool. Statements and settlement request drafts are for reference only and are not legal advice.">10Seal은 디지털 증거 보존 도구입니다. 확인서·합의 요청 초안은 참고용이며 법률 자문이 아닙니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var META = {
+    ko: {
+      title: "10Seal · 10초 증거 봉인 — 찍고, 봉인하고, 증명한다",
+      desc: "10Seal은 배달·중고거래·주차·전월세·시공 분쟁 현장의 사진을 10초 만에 봉인하는 디지털 증거 보존 도구입니다. 원본 사진은 내 폰에만, 서버에는 해시(지문)만 보냅니다."
+    },
+    en: {
+      title: "10Seal · Photo Evidence Seal — Snap. Seal. Prove in 10 Seconds",
+      desc: "10Seal is a digital evidence preservation tool that seals a photo on the spot in 10 seconds. Originals stay on your phone; only a hash (fingerprint) goes to the server."
+    }
+  };
+  var STORE = "tenseal-lang";
+
+  function detect(){
+    try{
+      var p = new URLSearchParams(location.search).get("lang");
+      if(p === "ko" || p === "en") return p;
+    }catch(e){}
+    try{
+      var s = localStorage.getItem(STORE);
+      if(s === "ko" || s === "en") return s;
+    }catch(e){}
+    var n = (navigator.language || "ko").toLowerCase();
+    return n.indexOf("ko") === 0 ? "ko" : "en";
+  }
+
+  function apply(lang){
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    var i, el, els = document.querySelectorAll("[data-ko][data-en]");
+    for(i = 0; i < els.length; i++){
+      el = els[i];
+      el.textContent = lang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ko");
+    }
+    document.title = META[lang].title;
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", META[lang].desc);
+    var btns = document.querySelectorAll(".lang button");
+    for(i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-set-lang") === lang;
+      btns[i].classList.toggle("is-active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var a = document.getElementById("appstoreLink");
+    if(a) a.href = lang === "en" ? "https://apps.apple.com/us/app/id6850967955" : "https://apps.apple.com/kr/app/id6850967955";
+    var y = document.getElementById("ytLink");
+    if(y) y.href = lang === "en" ? "https://www.youtube.com/@10seal_official" : "https://www.youtube.com/@10seal_korea";
+  }
+
+  apply(detect());
+
+  var buttons = document.querySelectorAll(".lang button");
+  for(var i = 0; i < buttons.length; i++){
+    buttons[i].addEventListener("click", function(){
+      var lang = this.getAttribute("data-set-lang");
+      try{ localStorage.setItem(STORE, lang); }catch(e){}
+      try{
+        var u = new URL(location.href);
+        u.searchParams.set("lang", lang);
+        history.replaceState(null, "", u.toString());
+      }catch(e){}
+      apply(lang);
+    });
+  }
+})();
+</script>
+</body>
+</html>
