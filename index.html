@@ -164,7 +164,7 @@
   .road-item:first-of-type{margin-top:22px;padding-top:0;border-top:0}
   .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #D5E4FA;color:var(--sky-deep);font-size:11.5px;font-weight:800;letter-spacing:.02em}
   .road-item h4{margin-top:9px;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.4}
-  .road-item p{margin-top:6px;font-size:13.8px;line-height:1.62;color:var(--muted);letter-spacing:-.015em}
+  .road-item p{margin-top:6px;font-size:13.8px;line-height:1.62;color:var(--muted);letter-spacing:-.015em}.notify{margin-top:16px}.btn-notify{display:inline-flex;align-items:center;gap:8px;padding:11px 18px 11px 15px;border-radius:13px;background:var(--sky-deep);color:#fff;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.3;box-shadow:0 10px 20px -10px rgba(44,108,224,.65);transition:background .15s,transform .15s}.btn-notify:hover{background:#1F5AD0;transform:translateY(-1px)}.btn-notify .ic{width:18px;height:18px}.road-item .notify-note{margin-top:10px;font-size:12.3px;line-height:1.55;color:#6A7A92;letter-spacing:-.01em}
 
   /* ---------- FOOTER ---------- */
   .footer{margin-top:104px;background:var(--navy);color:rgba(255,255,255,.72);padding:58px 0 30px}
@@ -278,7 +278,7 @@
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.5h2.4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><rect x="1.8" y="4.8" width="20.4" height="14.4" rx="4.4" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.2 1.6 5.8 2.1 6.4H3.9C4.4 15.3 6 13.7 6 9.5z"/><path d="M10 19.2a2.1 2.1 0 0 0 4 0"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="1.8" y="4.8" width="20.4" height="14.4" rx="4.4" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></symbol>
 </svg>
 
 <header class="nav">
@@ -541,7 +541,7 @@
         <div class="road-item">
           <span class="tag" data-ko="준비 중" data-en="In progress">준비 중</span>
           <h4>Android · Google Play</h4>
-          <p data-ko="안드로이드 버전을 준비하고 있습니다." data-en="An Android version is in preparation.">안드로이드 버전을 준비하고 있습니다.</p>
+          <p data-ko="안드로이드 버전을 준비하고 있습니다." data-en="An Android version is in preparation.">안드로이드 버전을 준비하고 있습니다.</p><div class="notify"><a class="btn-notify" id="androidNotify" href="mailto:10seal.official@gmail.com?subject=%5B10Seal%5D%20Android%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD&amp;body=Android(Google%20Play)%20%EB%B2%84%EC%A0%84%20%EC%B6%9C%EC%8B%9C%20%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EB%B0%9B%EA%B8%B0%EB%A5%BC%20%EC%9B%90%ED%95%A9%EB%8B%88%EB%8B%A4." data-href-ko="mailto:10seal.official@gmail.com?subject=%5B10Seal%5D%20Android%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EC%8B%A0%EC%B2%AD&amp;body=Android(Google%20Play)%20%EB%B2%84%EC%A0%84%20%EC%B6%9C%EC%8B%9C%20%EC%8B%9C%20%EC%95%8C%EB%A6%BC%20%EB%B0%9B%EA%B8%B0%EB%A5%BC%20%EC%9B%90%ED%95%A9%EB%8B%88%EB%8B%A4." data-href-en="mailto:10seal.official@gmail.com?subject=%5B10Seal%5D%20Android%20launch%20notification&amp;body=Please%20let%20me%20know%20when%2010Seal%20for%20Android%20(Google%20Play)%20is%20available."><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span data-ko="출시 알림 받기" data-en="Notify me on launch">출시 알림 받기</span></a><p class="notify-note" data-ko="메일 앱이 열리면 그대로 보내 주세요. 출시 때 한 번만 알려 드립니다." data-en="Send the pre-filled email and we'll notify you once at launch.">메일 앱이 열리면 그대로 보내 주세요. 출시 때 한 번만 알려 드립니다.</p></div>
         </div>
       </aside>
     </div>
@@ -627,7 +627,7 @@
     var a = document.getElementById("appstoreLink");
     if(a) a.href = lang === "en" ? "https://apps.apple.com/us/app/id6850967955" : "https://apps.apple.com/kr/app/id6850967955";
     var y = document.getElementById("ytLink");
-    if(y) y.href = lang === "en" ? "https://www.youtube.com/@10seal_official" : "https://www.youtube.com/@10seal_korea";
+    if(y) y.href = lang === "en" ? "https://www.youtube.com/@10seal_official" : "https://www.youtube.com/@10seal_korea"; var n = document.getElementById("androidNotify"); if(n) n.href = n.getAttribute(lang === "en" ? "data-href-en" : "data-href-ko");
   }
 
   apply(detect());
